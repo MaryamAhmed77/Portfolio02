@@ -1,0 +1,838 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Maryam Ahmed | Front-End Developer Portfolio</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet"
+    />
+
+    <!-- Bootstrap 5.3 & Bootstrap Icons via CDN -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    />
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        rel="stylesheet"
+    />
+
+    <style>
+        /* ========================================================================
+        1. Color Tokens: Burgundy & Dark Gray Theme
+        ======================================================================== */
+        :root {
+        --bg-primary: #1a1c20;
+        --bg-secondary: #24272d;
+        --bg-elevated: #2c3038;
+        --text-primary: #f3f4f6;
+        --text-muted: #b0b7c3;
+        --burgundy-dark: #5e1322;
+        --burgundy-main: #7a1c2e;
+        --burgundy-bright: #9b2239;
+        --burgundy-glow: rgba(155, 34, 57, 0.35);
+        --border-subtle: rgba(243, 244, 246, 0.1);
+        --border-burgundy: rgba(155, 34, 57, 0.7);
+        }
+
+        * {
+        box-sizing: border-box;
+        }
+
+        body {
+        margin: 0;
+        font-family: "Inter", sans-serif;
+        background-color: var(--bg-primary);
+        color: var(--text-primary);
+        line-height: 1.65;
+        overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .brand-font {
+        font-family: "Playfair Display", Georgia, serif;
+        color: var(--text-primary);
+        }
+
+        a {
+        color: #e06c82;
+        text-decoration: none;
+        transition: color 0.25s ease;
+        }
+
+        a:hover {
+        color: #f3a1b0;
+        }
+
+        /* ========================================================================
+        2. Navigation & Header
+        ======================================================================== */
+        .site-navbar {
+        background-color: rgba(26, 28, 32, 0.92);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border-subtle);
+        position: sticky;
+        top: 0;
+        z-index: 1030;
+        }
+
+        .brand-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        font-weight: 700;
+        font-size: 1.25rem;
+        color: var(--text-primary) !important;
+        }
+
+        .brand-dot {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--burgundy-bright), #d94862);
+        box-shadow: 0 0 12px var(--burgundy-glow);
+        }
+
+        .nav-pills-custom .nav-link {
+        color: var(--text-muted);
+        font-weight: 500;
+        font-size: 0.92rem;
+        padding: 0.48rem 0.9rem;
+        border-radius: 8px;
+        border: 1px solid transparent;
+        cursor: pointer;
+        transition: all 0.25s ease;
+        }
+
+        .nav-pills-custom .nav-link:hover {
+        color: var(--text-primary);
+        background-color: var(--bg-secondary);
+        }
+
+        .nav-pills-custom .nav-link.active {
+        color: #ffffff;
+        background: linear-gradient(135deg, var(--burgundy-main), var(--burgundy-bright));
+        border-color: var(--border-burgundy);
+        box-shadow: 0 4px 14px var(--burgundy-glow);
+        }
+
+        .icon-btn-link {
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        background-color: var(--bg-secondary);
+        border: 1px solid var(--border-subtle);
+        color: var(--text-primary);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.25s ease;
+        }
+
+        .icon-btn-link:hover {
+        background-color: var(--burgundy-main);
+        border-color: var(--burgundy-bright);
+        color: #ffffff;
+        transform: translateY(-2px);
+        }
+
+        /* ========================================================================
+        3. Section Switching & Layout
+        ======================================================================== */
+        .portfolio-section {
+        display: none;
+        padding: 3.5rem 0 4.5rem;
+        animation: fadeSlideIn 0.35s ease;
+        }
+
+        .portfolio-section.active-section {
+        display: block;
+        }
+
+        @keyframes fadeSlideIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        }
+
+        .section-header-block {
+        margin-bottom: 2.25rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .section-kicker {
+        display: inline-block;
+        font-size: 0.78rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: #e57388;
+        background-color: rgba(122, 28, 46, 0.22);
+        border: 1px solid rgba(155, 34, 57, 0.45);
+        padding: 0.25rem 0.75rem;
+        border-radius: 999px;
+        margin-bottom: 0.65rem;
+        }
+
+        .section-subtitle {
+        color: var(--text-muted);
+        max-width: 720px;
+        margin: 0.5rem 0 0;
+        }
+
+        /* ========================================================================
+        4. Hero & Buttons
+        ======================================================================== */
+        .hero-panel {
+        background: linear-gradient(145deg, var(--bg-secondary) 0%, #1f2228 65%, rgba(122, 28, 46, 0.22) 100%);
+        border: 1px solid var(--border-subtle);
+        border-radius: 20px;
+        padding: 2.5rem;
+        }
+
+        .btn-burgundy {
+        background: linear-gradient(135deg, var(--burgundy-main), var(--burgundy-bright));
+        color: #ffffff;
+        border: 1px solid var(--border-burgundy);
+        font-weight: 600;
+        padding: 0.65rem 1.4rem;
+        border-radius: 10px;
+        transition: all 0.25s ease;
+        }
+
+        .btn-burgundy:hover {
+        color: #ffffff;
+        background: linear-gradient(135deg, var(--burgundy-bright), #b32742);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px var(--burgundy-glow);
+        }
+
+        .btn-dark-outline {
+        background-color: transparent;
+        color: var(--text-primary);
+        border: 1px solid rgba(243, 244, 246, 0.25);
+        font-weight: 600;
+        padding: 0.65rem 1.4rem;
+        border-radius: 10px;
+        transition: all 0.25s ease;
+        }
+
+        .btn-dark-outline:hover {
+        color: #ffffff;
+        border-color: var(--burgundy-bright);
+        background-color: rgba(155, 34, 57, 0.18);
+        transform: translateY(-2px);
+        }
+
+        .profile-showcase-box {
+        background-color: var(--bg-primary);
+        border: 1px solid var(--border-subtle);
+        border-radius: 16px;
+        padding: 2rem;
+        text-align: center;
+        }
+
+        .avatar-ring {
+        width: 96px;
+        height: 96px;
+        margin: 0 auto 1rem;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--burgundy-main), var(--burgundy-bright));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.5rem;
+        color: #ffffff;
+        box-shadow: 0 0 24px var(--burgundy-glow);
+        }
+
+        /* ========================================================================
+        5. Card Grids (col-3 + gap-3) & Interactive Hover Effect
+        ======================================================================== */
+        .cards-grid-row {
+        --bs-gutter-x: 1rem; /* gap-3 horizontal spacing */
+        --bs-gutter-y: 1rem; /* gap-3 vertical spacing */
+        }
+
+        /* Ensures col-3 works cleanly on desktop while adapting gracefully on smaller screens */
+        @media (max-width: 991.98px) {
+        .cards-grid-row > .col-3 {
+            flex: 0 0 auto;
+            width: 50%;
+        }
+        }
+
+        @media (max-width: 575.98px) {
+        .cards-grid-row > .col-3 {
+            flex: 0 0 auto;
+            width: 100%;
+        }
+        }
+
+        .portfolio-card {
+        background-color: var(--bg-secondary);
+        border: 1px solid var(--border-subtle);
+        border-radius: 14px;
+        padding: 1.35rem;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease, background-color 0.28s ease;
+        }
+
+        .portfolio-card:hover {
+        transform: translateY(-6px);
+        border-color: var(--burgundy-bright);
+        background-color: var(--bg-elevated);
+        box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(155, 34, 57, 0.35);
+        }
+
+        .card-icon-badge {
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        background-color: rgba(122, 28, 46, 0.26);
+        border: 1px solid rgba(155, 34, 57, 0.5);
+        color: #f07d92;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        margin-bottom: 0.9rem;
+        transition: transform 0.28s ease, background-color 0.28s ease, color 0.28s ease;
+        }
+
+        .portfolio-card:hover .card-icon-badge {
+        transform: scale(1.06);
+        background-color: var(--burgundy-bright);
+        color: #ffffff;
+        }
+
+        .card-title-sm {
+        font-size: 1.05rem;
+        font-weight: 700;
+        margin-bottom: 0.45rem;
+        }
+
+        .card-desc-sm {
+        font-size: 0.88rem;
+        color: var(--text-muted);
+        margin-bottom: 0.9rem;
+        flex-grow: 1;
+        }
+
+        .burgundy-pill {
+        display: inline-block;
+        font-size: 0.74rem;
+        font-weight: 600;
+        padding: 0.22rem 0.6rem;
+        border-radius: 999px;
+        background-color: rgba(122, 28, 46, 0.25);
+        color: #f2889c;
+        border: 1px solid rgba(155, 34, 57, 0.45);
+        }
+
+        .placeholder-banner {
+        height: 110px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, rgba(122, 28, 46, 0.38), rgba(26, 28, 32, 0.9));
+        border: 1px dashed rgba(243, 244, 246, 0.22);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 0.9rem;
+        color: var(--text-muted);
+        font-size: 0.82rem;
+        }
+
+        .placeholder-banner.live-banner {
+        border-style: solid;
+        border-color: rgba(155, 34, 57, 0.65);
+        background: linear-gradient(135deg, var(--burgundy-dark), #262930);
+        color: #ffffff;
+        }
+
+        /* ========================================================================
+        6. Footer
+        ======================================================================== */
+        .site-footer {
+        background-color: #141619;
+        border-top: 1px solid var(--border-subtle);
+        padding: 1.5rem 0;
+        color: var(--text-muted);
+        font-size: 0.88rem;
+        }
+    </style>
+    </head>
+    <body>
+
+    <!-- ======================================================================
+        TOP NAVIGATION BAR
+        ====================================================================== -->
+    <header class="site-navbar py-3">
+        <div class="container d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <a href="#home" class="brand-badge brand-font nav-trigger" data-section="home">
+            <span class="brand-dot"></span>
+            <span>Maryam Ahmed</span>
+        </a>
+
+        <ul class="nav nav-pills nav-pills-custom gap-1" id="portfolioNav">
+            <li class="nav-item">
+            <button class="nav-link active nav-trigger" data-section="home" type="button">Home</button>
+            </li>
+            <li class="nav-item">
+            <button class="nav-link nav-trigger" data-section="projects" type="button">Projects</button>
+            </li>
+            <li class="nav-item">
+            <button class="nav-link nav-trigger" data-section="about" type="button">About</button>
+            </li>
+            <li class="nav-item">
+            <button class="nav-link nav-trigger" data-section="services" type="button">Services</button>
+            </li>
+            <li class="nav-item">
+            <button class="nav-link nav-trigger" data-section="resume" type="button">Resume</button>
+            </li>
+            <li class="nav-item">
+            <button class="nav-link nav-trigger" data-section="contact" type="button">Contact</button>
+            </li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2">
+            <a
+            href="https://www.linkedin.com/in/mariam7-ahmed/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="icon-btn-link"
+            title="LinkedIn"
+            aria-label="LinkedIn"
+            >
+            <i class="bi bi-linkedin"></i>
+            </a>
+            <a
+            href="https://github.com/MaryamAhmed77"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="icon-btn-link"
+            title="GitHub"
+            aria-label="GitHub"
+            >
+            <i class="bi bi-github"></i>
+            </a>
+            <a
+            href="mailto:mariameledwy@gmail.com"
+            class="icon-btn-link"
+            title="Email Maryam"
+            aria-label="Email Maryam"
+            >
+            <i class="bi bi-envelope-fill"></i>
+            </a>
+        </div>
+        </div>
+    </header>
+
+    <!-- ======================================================================
+        MAIN CONTENT SECTIONS
+        ====================================================================== -->
+    <main class="container">
+
+        <!-- 1. HOME SECTION -->
+        <section id="section-home" class="portfolio-section active-section">
+        <div class="hero-panel">
+            <div class="row g-4 align-items-center">
+            <div class="col-lg-8">
+                <span class="section-kicker">Front-End Web Developer</span>
+                <h1 class="display-5 fw-bold mb-3">
+                Hello, I'm <span style="color: #e57388;">Maryam Ahmed</span>
+                </h1>
+                <p class="lead mb-4" style="color: var(--text-muted);">
+                Second-year Agricultural Engineering undergraduate at Ain Shams University and Front-End Developer crafting responsive, accessible web interfaces with HTML5, CSS3, Bootstrap 5, and JavaScript.
+                </p>
+                <div class="d-flex flex-wrap gap-3 mb-4">
+                <button type="button" class="btn btn-burgundy nav-trigger" data-section="projects">
+                    <i class="bi bi-grid-3x3-gap me-1"></i> Explore Projects
+                </button>
+                <button type="button" class="btn btn-dark-outline nav-trigger" data-section="contact">
+                    <i class="bi bi-send me-1"></i> Contact Me
+                </button>
+                </div>
+                <div class="d-flex flex-wrap gap-4 small" style="color: var(--text-muted);">
+                <a href="https://www.linkedin.com/in/mariam7-ahmed/" target="_blank" rel="noopener noreferrer">
+                    <i class="bi bi-linkedin me-1"></i> LinkedIn
+                </a>
+                <a href="https://github.com/MaryamAhmed77" target="_blank" rel="noopener noreferrer">
+                    <i class="bi bi-github me-1"></i> GitHub
+                </a>
+                <a href="mailto:mariameledwy@gmail.com">
+                    <i class="bi bi-envelope me-1"></i> mariameledwy@gmail.com
+                </a>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="profile-showcase-box">
+                <div class="avatar-ring">
+                    <i class="bi bi-code-slash"></i>
+                </div>
+                <h3 class="h5 fw-bold mb-1">Maryam Ahmed</h3>
+                <p class="small mb-3" style="color: var(--text-muted);">
+                    Ain Shams University &bull; Front-End Track
+                </p>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                    <span class="burgundy-pill">NTI Web Design</span>
+                    <span class="burgundy-pill">IEEE Benha SB</span>
+                    <span class="burgundy-pill">Front-End Track</span>
+                </div>
+                </div>
+            </div>
+            </div>
+        </div>
+
+        <!-- Quick Overview Cards (col-3 + gap-3) -->
+        <div class="mt-4">
+            <div class="row cards-grid-row">
+            <div class="col-3">
+                <div class="portfolio-card">
+                <div class="card-icon-badge"><i class="bi bi-laptop"></i></div>
+                <h4 class="card-title-sm">Responsive UI</h4>
+                <p class="card-desc-sm">Clean layouts built with HTML5, CSS3, and Bootstrap 5 across mobile and desktop.</p>
+                <span class="burgundy-pill">Front-End</span>
+                </div>
+            </div>
+            <div class="col-3">
+                <div class="portfolio-card">
+                <div class="card-icon-badge"><i class="bi bi-braces"></i></div>
+                <h4 class="card-title-sm">Interactive JS</h4>
+                <p class="card-desc-sm">Dynamic DOM manipulation, form validation, and smooth interactive user flows.</p>
+                <span class="burgundy-pill">JavaScript</span>
+                </div>
+            </div>
+            <div class="col-3">
+                <div class="portfolio-card">
+                <div class="card-icon-badge"><i class="bi bi-people"></i></div>
+                <h4 class="card-title-sm">Tech Communities</h4>
+                <p class="card-desc-sm">Active in IEEE Benha SB Front-End Committee and NTI Web Design training.</p>
+                <span class="burgundy-pill">Collaboration</span>
+                </div>
+            </div>
+            <div class="col-3">
+                <div class="portfolio-card">
+                <div class="card-icon-badge"><i class="bi bi-cup-hot"></i></div>
+                <h4 class="card-title-sm">OmniDish App</h4>
+                <p class="card-desc-sm">Unified food and dining web platform deployed on Vercel with interactive features.</p>
+                <a href="https://omnidish.vercel.app" target="_blank" rel="noopener noreferrer" class="small fw-semibold">
+                    Visit OmniDish <i class="bi bi-arrow-up-right"></i>
+                </a>
+                </div>
+            </div>
+            </div>
+        </div>
+        </section>
+
+        <!-- 2. PROJECTS SECTION (col-3 + gap-3 with OmniDish) -->
+        <section id="section-projects" class="portfolio-section">
+        <div class="section-header-block">
+            <span class="section-kicker">Portfolio Showcase</span>
+            <h2 class="fw-bold mb-0">Projects</h2>
+            <p class="section-subtitle">
+            Featured web application designed and built with clean, responsive front-end architecture.
+            </p>
+        </div>
+
+        <div class="row cards-grid-row">
+            <!-- Project 1: OmniDish -->
+            <div class="col-3">
+            <div class="portfolio-card">
+                <div class="placeholder-banner live-banner">
+                <i class="bi bi-cup-hot fs-4 mb-1"></i>
+                <span class="fw-semibold">OmniDish</span>
+                </div>
+                <h4 class="card-title-sm">OmniDish</h4>
+                <p class="card-desc-sm">
+                OmniDish is a unified food and dining platform designed to simplify how people discover meals, customize orders, and manage culinary experiences.
+                </p>
+                <div class="d-flex flex-wrap gap-1 mb-3">
+                <span class="burgundy-pill">HTML5</span>
+                <span class="burgundy-pill">CSS3</span>
+                <span class="burgundy-pill">JS</span>
+                </div>
+                <a href="https://omnidish.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-burgundy btn-sm w-100">
+                Live Demo <i class="bi bi-box-arrow-up-right ms-1"></i>
+                </a>
+            </div>
+            </div>
+        </div>
+        </section>
+
+        <!-- 3. ABOUT SECTION (col-3 + gap-3) -->
+        <section id="section-about" class="portfolio-section">
+        <div class="section-header-block">
+            <span class="section-kicker">Background &amp; Skills</span>
+            <h2 class="fw-bold mb-0">About Me</h2>
+            <p class="section-subtitle">
+            I am Maryam Ahmed, a second-year Agricultural Engineering student at Ain Shams University and a Front-End Developer passionate about clean UI, responsive design, and practical problem solving.
+            </p>
+        </div>
+
+        <div class="row cards-grid-row">
+            <div class="col-3">
+            <div class="portfolio-card">
+                <div class="card-icon-badge"><i class="bi bi-filetype-html"></i></div>
+                <h4 class="card-title-sm">HTML5 &amp; CSS3</h4>
+                <p class="card-desc-sm">Semantic page structure, modern layouts, transitions, and mobile-first responsive styling.</p>
+                <span class="burgundy-pill">Core Markup</span>
+            </div>
+            </div>
+            <div class="col-3">
+            <div class="portfolio-card">
+                <div class="card-icon-badge"><i class="bi bi-bootstrap-fill"></i></div>
+                <h4 class="card-title-sm">Bootstrap 5</h4>
+                <p class="card-desc-sm">Structured responsive grids, utility classes, modals, and clean component styling.</p>
+                <span class="burgundy-pill">UI Framework</span>
+            </div>
+            </div>
+            <div class="col-3">
+            <div class="portfolio-card">
+                <div class="card-icon-badge"><i class="bi bi-filetype-js"></i></div>
+                <h4 class="card-title-sm">JavaScript</h4>
+                <p class="card-desc-sm">Interactive DOM logic, form validation, and dynamic user interface behavior.</p>
+                <span class="burgundy-pill">Interactive Web</span>
+            </div>
+            </div>
+            <div class="col-3">
+            <div class="portfolio-card">
+                <div class="card-icon-badge"><i class="bi bi-git"></i></div>
+                <h4 class="card-title-sm">Git &amp; GitHub</h4>
+                <p class="card-desc-sm">Collaborating on repositories, version control workflows, and deploying web projects.</p>
+                <span class="burgundy-pill">Workflow</span>
+            </div>
+            </div>
+        </div>
+        </section>
+
+        <!-- 4. SERVICES SECTION (col-3 + gap-3) -->
+        <section id="section-services" class="portfolio-section">
+        <div class="section-header-block">
+            <span class="section-kicker">What I Offer</span>
+            <h2 class="fw-bold mb-0">Services</h2>
+            <p class="section-subtitle">
+            Front-end development services focused on clean layout, responsive behavior, and polished user experiences.
+            </p>
+        </div>
+
+        <div class="row cards-grid-row">
+            <div class="col-3">
+            <div class="portfolio-card">
+                <div class="card-icon-badge"><i class="bi bi-window-desktop"></i></div>
+                <h4 class="card-title-sm">Landing Pages</h4>
+                <p class="card-desc-sm">Modern, fast, and visually cohesive landing pages tailored to personal brands or products.</p>
+                <span class="burgundy-pill">Web Design</span>
+            </div>
+            </div>
+            <div class="col-3">
+            <div class="portfolio-card">
+                <div class="card-icon-badge"><i class="bi bi-phone"></i></div>
+                <h4 class="card-title-sm">Responsive Layouts</h4>
+                <p class="card-desc-sm">Adaptive Bootstrap 5 and custom CSS grids that render cleanly on phones, tablets, and desktops.</p>
+                <span class="burgundy-pill">Mobile-First</span>
+            </div>
+            </div>
+            <div class="col-3">
+            <div class="portfolio-card">
+                <div class="card-icon-badge"><i class="bi bi-lightning-charge"></i></div>
+                <h4 class="card-title-sm">Interactive UI</h4>
+                <p class="card-desc-sm">Client-side interactivity, dynamic filtering, modals, and validated forms in vanilla JavaScript.</p>
+                <span class="burgundy-pill">JavaScript</span>
+            </div>
+            </div>
+            <div class="col-3">
+            <div class="portfolio-card">
+                <div class="card-icon-badge"><i class="bi bi-wrench-adjustable"></i></div>
+                <h4 class="card-title-sm">UI Polish &amp; Fixes</h4>
+                <p class="card-desc-sm">Refining spacing, color contrast, alignment, and front-end code readability on existing sites.</p>
+                <span class="burgundy-pill">Optimization</span>
+            </div>
+            </div>
+        </div>
+        </section>
+
+        <!-- 5. RESUME SECTION (col-3 + gap-3) -->
+        <section id="section-resume" class="portfolio-section">
+        <div class="section-header-block">
+            <span class="section-kicker">Education &amp; Experience</span>
+            <h2 class="fw-bold mb-0">Resume</h2>
+            <p class="section-subtitle">
+            Academic foundation, technical training programs, and student engineering activities.
+            </p>
+        </div>
+
+        <div class="row cards-grid-row">
+            <div class="col-3">
+            <div class="portfolio-card">
+                <div class="card-icon-badge"><i class="bi bi-mortarboard"></i></div>
+                <h4 class="card-title-sm">Ain Shams University</h4>
+                <p class="card-desc-sm">B.Sc. in Agricultural Engineering &mdash; Second-year undergraduate student.</p>
+                <span class="burgundy-pill">Education</span>
+            </div>
+            </div>
+            <div class="col-3">
+            <div class="portfolio-card">
+                <div class="card-icon-badge"><i class="bi bi-award"></i></div>
+                <h4 class="card-title-sm">NTI Web Design</h4>
+                <p class="card-desc-sm">Completed National Telecommunication Institute training in responsive web design and front-end fundamentals.</p>
+                <span class="burgundy-pill">Training</span>
+            </div>
+            </div>
+            <div class="col-3">
+            <div class="portfolio-card">
+                <div class="card-icon-badge"><i class="bi bi-diagram-3"></i></div>
+                <h4 class="card-title-sm">IEEE Benha SB</h4>
+                <p class="card-desc-sm">Front-End Committee member contributing to web interfaces and collaborative team projects.</p>
+                <span class="burgundy-pill">Committee</span>
+            </div>
+            </div>
+            <div class="col-3">
+            <div class="portfolio-card">
+                <div class="card-icon-badge"><i class="bi bi-git"></i></div>
+                <h4 class="card-title-sm">Git &amp; GitHub</h4>
+                <p class="card-desc-sm">Version control, pull requests, and deploying responsive web apps like OmniDish.</p>
+                <span class="burgundy-pill">Workflow</span>
+            </div>
+            </div>
+        </div>
+        </section>
+
+        <!-- 6. CONTACT SECTION (col-3 + gap-3) -->
+        <section id="section-contact" class="portfolio-section">
+        <div class="section-header-block">
+            <span class="section-kicker">Get In Touch</span>
+            <h2 class="fw-bold mb-0">Contact</h2>
+            <p class="section-subtitle">
+            Reach out via LinkedIn, GitHub, or email for front-end opportunities and collaborations.
+            </p>
+        </div>
+
+        <div class="row cards-grid-row">
+            <div class="col-3">
+            <div class="portfolio-card">
+                <div class="card-icon-badge"><i class="bi bi-linkedin"></i></div>
+                <h4 class="card-title-sm">LinkedIn</h4>
+                <p class="card-desc-sm">Connect with Maryam Ahmed on LinkedIn for professional updates and roles.</p>
+                <a href="https://www.linkedin.com/in/mariam7-ahmed/" target="_blank" rel="noopener noreferrer" class="fw-semibold small">
+                linkedin.com/in/mariam7-ahmed <i class="bi bi-arrow-up-right"></i>
+                </a>
+            </div>
+            </div>
+            <div class="col-3">
+            <div class="portfolio-card">
+                <div class="card-icon-badge"><i class="bi bi-github"></i></div>
+                <h4 class="card-title-sm">GitHub</h4>
+                <p class="card-desc-sm">Browse code repositories, front-end projects, and ongoing builds on GitHub.</p>
+                <a href="https://github.com/MaryamAhmed77" target="_blank" rel="noopener noreferrer" class="fw-semibold small">
+                github.com/MaryamAhmed77 <i class="bi bi-arrow-up-right"></i>
+                </a>
+            </div>
+            </div>
+            <div class="col-3">
+            <div class="portfolio-card">
+                <div class="card-icon-badge"><i class="bi bi-envelope-at"></i></div>
+                <h4 class="card-title-sm">Email</h4>
+                <p class="card-desc-sm">Send a direct email anytime regarding projects, internships, or inquiries.</p>
+                <a href="mailto:mariameledwy@gmail.com" class="fw-semibold small">
+                mariameledwy@gmail.com
+                </a>
+            </div>
+            </div>
+            <div class="col-3">
+            <div class="portfolio-card">
+                <div class="card-icon-badge"><i class="bi bi-chat-dots"></i></div>
+                <h4 class="card-title-sm">Quick Note</h4>
+                <p class="card-desc-sm">Open to front-end collaborations, student tech initiatives, and new web ideas.</p>
+                <span class="burgundy-pill">Available</span>
+            </div>
+            </div>
+        </div>
+        </section>
+
+    </main>
+
+    <!-- ======================================================================
+        FOOTER
+        ====================================================================== -->
+    <footer class="site-footer">
+        <div class="container d-flex flex-column flex-sm-row align-items-center justify-content-between gap-2">
+        <div>&copy; <span id="yearSpan"></span> Maryam Ahmed. All rights reserved.</div>
+        <div class="d-flex gap-3">
+            <a href="https://www.linkedin.com/in/mariam7-ahmed/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/MaryamAhmed77" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="mailto:mariameledwy@gmail.com">Email</a>
+        </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5.3 JS Bundle via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        (function () {
+        "use strict";
+
+        // Set current copyright year safely
+        const yearEl = document.getElementById("yearSpan");
+        if (yearEl) {
+            yearEl.textContent = new Date().getFullYear();
+        }
+
+        // Smoothly switch between Home, Projects, About, Services, Resume, and Contact
+        const triggers = document.querySelectorAll(".nav-trigger");
+        const navButtons = document.querySelectorAll("#portfolioNav .nav-link");
+        const sections = {
+            home: document.getElementById("section-home"),
+            projects: document.getElementById("section-projects"),
+            about: document.getElementById("section-about"),
+            services: document.getElementById("section-services"),
+            resume: document.getElementById("section-resume"),
+            contact: document.getElementById("section-contact")
+        };
+
+        function showSection(targetKey) {
+            if (!sections[targetKey]) return;
+
+            Object.keys(sections).forEach((key) => {
+            if (sections[key]) {
+                sections[key].classList.toggle("active-section", key === targetKey);
+            }
+            });
+
+            navButtons.forEach((btn) => {
+            btn.classList.toggle("active", btn.getAttribute("data-section") === targetKey);
+            });
+
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        triggers.forEach((trigger) => {
+            trigger.addEventListener("click", (event) => {
+            const sectionKey = trigger.getAttribute("data-section");
+            if (sectionKey && sections[sectionKey]) {
+                event.preventDefault();
+                showSection(sectionKey);
+            }
+            });
+        });
+        })();
+    </script>
+    </body>
+    </html>
